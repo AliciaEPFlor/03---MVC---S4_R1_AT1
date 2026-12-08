@@ -91,11 +91,17 @@ final class ChamadoController
         $descricao = trim((string)($entrada['descricao'] ?? ''));
         $prioridade = (string)($entrada['prioridade'] ?? '');
         $status = (string)($entrada['status'] ?? 'Aberto');
+
         if ($edicao && (filter_var($entrada['id'] ?? null, FILTER_VALIDATE_INT) === false || (int)$entrada['id'] < 1)) $erros[] = 'ID inválido.';
+
         if ($titulo === '' || mb_strlen($titulo) > 120) $erros[] = 'Título é obrigatório e deve ter até 120 caracteres.';
+
         if ($descricao === '') $erros[] = 'Descrição é obrigatória.';
+
         if (!in_array($prioridade, ['Baixa', 'Media', 'Alta'], true)) $erros[] = 'Prioridade inválida.';
+
         if (!in_array($status, ['Aberto', 'Em Andamento', 'Concluido'], true)) $erros[] = 'Status inválido.';
+        
         return ['erros' => $erros, 'dados' => ['id' => (int)($entrada['id'] ?? 0), 'titulo' => $titulo, 'descricao' => $descricao, 'prioridade' => $prioridade, 'status' => $status]];
     }
 
